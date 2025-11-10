@@ -1,230 +1,865 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>KursLight - VPN Management</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
-    <style>
-        :root { --bg:#0f1724; --card:#0b1220; --accent:#0ea5a4; --muted:#94a3b8; --text:#e6eef6; }
-        html,body{height:100%;margin:0;font-family:Inter,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--text);}
-        .app {display:flex;height:100vh;overflow:hidden;}
-        .sidebar{width:250px;background:linear-gradient(180deg,#071029,#0b1220);padding:20px;box-sizing:border-box}
-        .brand{font-weight:700;font-size:18px;margin-bottom:20px;display:flex;align-items:center;gap:10px}
-        .nav{list-style:none;padding:0;margin:0}
-        .nav li{margin:6px 0}
-        .nav a{display:flex;align-items:center;gap:12px;padding:10px;border-radius:8px;color:var(--muted);text-decoration:none}
-        .nav a.active, .nav a:hover{background:rgba(255,255,255,0.03);color:var(--text)}
-        .submenu{margin-left:8px;margin-top:6px;display:none;flex-direction:column}
-        .nav li.open > .submenu{display:flex}
-        .submenu a{padding:8px 10px;border-radius:6px;font-size:13px}
-        .main{flex:1;padding:20px;overflow:auto}
-        .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-        .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}
-        .card{background:var(--card);padding:16px;border-radius:8px;box-shadow:0 1px 0 rgba(255,255,255,0.02)}
-        .card h4{margin:0 0 8px 0;color:var(--muted);font-size:13px}
-        .gauge{font-size:28px;font-weight:700}
-        .progress{background:rgba(255,255,255,0.04);height:12px;border-radius:6px;overflow:hidden}
-        .progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#7dd3fc)}
-        .small {font-size:13px;color:var(--muted)}
-        table {width:100%;border-collapse:collapse;color:var(--text)}
-        th,td{padding:8px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.04);font-size:13px}
-        th{color:var(--muted);font-size:12px}
-        .toggle {display:inline-block;width:12px;height:12px;border-radius:3px;background:#374151;margin-right:8px;vertical-align:middle}
-        .toggle.on {background:var(--accent)}
-        button {background:#0b1220;border:1px solid rgba(255,255,255,0.03);color:var(--text);padding:6px 10px;border-radius:6px;cursor:pointer}
-        button:hover {opacity:0.9}
-        /* rules tabs */
-        .rules-tabs {display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-        .rules-tab {padding:8px 12px;border-radius:6px;background:rgba(255,255,255,0.02);cursor:pointer}
-        .rules-tab.active {background:var(--accent);color:#062023}
-        /* modal form overlay */
-        .overlay {position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;z-index:9999}
-        .form-card {background:var(--card);padding:18px;border-radius:8px;max-width:900px;width:95%;color:var(--text);max-height:90vh;overflow:auto}
-        .form-row{display:flex;gap:8px;align-items:center;margin-bottom:10px}
-        .form-row label{min-width:140px;color:var(--muted);font-size:13px}
-        .form-row input[type="text"], .form-row select, .form-row textarea {flex:1;padding:6px;border-radius:4px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text)}
-        .form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
-        .small-muted{color:var(--muted);font-size:12px}
-    </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>КУРС-Лайт — VPN Management</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+    /* Theme variables (default dark) */
+    :root {
+      --bg: #0f1724;
+      --bg-panel: #0b1220;
+      --card: #0b1220;
+      --muted: #94a3b8;
+      --text: #e6eef6;
+      --accent: #3cb2ff;
+      --glass-bg: rgba(25,25,25,0.65);
+      --glass-border: rgba(0,150,255,0.18);
+      --shadow-glow: rgba(0,150,255,0.12);
+      --input-bg: rgba(255,255,255,0.02);
+    }
+    :root[data-theme="light"] {
+      --bg: #f4f6f9;
+      --bg-panel: #ffffff;
+      --card: #ffffff;
+      --muted: #4b5563;
+      --text: #111827;
+      --accent: #0077cc;
+      --glass-bg: rgba(255,255,255,0.85);
+      --glass-border: rgba(0,120,200,0.12);
+      --shadow-glow: rgba(0,120,200,0.06);
+      --input-bg: rgba(0,0,0,0.03);
+    }
+
+    /* Basic layout */
+    html,body{height:100%;margin:0;font-family:Inter,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--text)}
+    .app{display:flex;height:100vh;overflow:hidden}
+    .sidebar{width:280px;background:linear-gradient(180deg,var(--bg-panel), #071025);padding:20px;box-sizing:border-box}
+    .brand{font-weight:700;font-size:18px;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+    .nav{list-style:none;padding:0;margin:0}
+    .nav li{margin:6px 0}
+    .nav a{display:flex;align-items:center;gap:12px;padding:10px;border-radius:8px;color:var(--muted);text-decoration:none;cursor:pointer;transition:all 0.2s ease}
+    .nav a.active, .nav a:hover{background:rgba(255,255,255,0.03);color:var(--text)}
+    .submenu{margin-left:8px;margin-top:6px;max-height:0;overflow:hidden;transition:max-height 0.3s ease;flex-direction:column}
+    .nav li.open > .submenu{max-height:500px;display:flex}
+    .submenu a{padding:8px 10px;border-radius:6px;font-size:13px;color:var(--muted);text-decoration:none;cursor:pointer}
+    .submenu.inner{margin-left:20px;border-left:1px solid rgba(255,255,255,0.1);padding-left:12px}
+    .submenu.inner a{font-size:12px;opacity:0.8}
+    .main{flex:1;padding:20px;overflow:auto;background:transparent}
+    .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}
+    .card{background:var(--card);padding:16px;border-radius:8px;box-shadow:0 1px 0 rgba(255,255,255,0.02)}
+    .card h4{margin:0 0 8px 0;color:var(--muted);font-size:13px}
+    .gauge{font-size:28px;font-weight:700}
+    .progress{background:rgba(255,255,255,0.04);height:12px;border-radius:6px;overflow:hidden}
+    .progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#7dd3fc)}
+    .small{font-size:13px;color:var(--muted)}
+    table{width:100%;border-collapse:collapse;color:var(--text);margin-top:8px}
+    th,td{padding:8px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.04);font-size:13px}
+    th{color:var(--muted);font-size:12px}
+
+    /* table zebra */
+    tbody tr:nth-child(odd){background:rgba(255,255,255,0.01)}
+    tbody tr:nth-child(even){background:transparent}
+    tbody tr:hover{background:rgba(255,255,255,0.03)}
+    td.actions{display:flex;gap:8px;align-items:center}
+    table .btn{padding:4px 8px;font-size:13px}
+    thead th{border-bottom:1px solid rgba(255,255,255,0.06)}
+
+    .btn{background:var(--card);border:1px solid rgba(255,255,255,0.03);color:var(--text);padding:6px 10px;border-radius:6px;cursor:pointer;transition:all 0.2s ease}
+    .btn:hover{background:rgba(255,255,255,0.05);border-color:var(--accent)}
+    .btn-primary{background:var(--accent);border-color:var(--accent);color:white}
+    .btn-primary:hover{background:#2a9ceb;border-color:#2a9ceb}
+    .btn-danger{background:#dc2626;border-color:#dc2626;color:white}
+    .btn-danger:hover{background:#b91c1c;border-color:#b91c1c}
+    .small-muted{color:var(--muted);font-size:12px}
+    .overlay{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center;z-index:9999}
+    .modal{background:var(--card);padding:18px;border-radius:8px;max-width:920px;width:95%;color:var(--text);max-height:90vh;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,0.5)}
+    .form-row{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+    .form-row label{min-width:180px;color:var(--muted);font-size:13px}
+    .form-row input[type="text"], .form-row select, .form-row textarea, .form-row input[type="number"], .form-row input[type="password"] {flex:1;padding:8px;border-radius:6px;border:1px solid rgba(255,255,255,0.04);background:var(--input-bg);color:var(--text)}
+    .flex{display:flex;gap:12px}
+    .chip{background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:6px;color:var(--muted);font-size:13px}
+    .hidden{display:none}
+    select, option{background-color:var(--card) !important;color:var(--text) !important}
+    .drag-handle{cursor:grab;padding:4px 6px;border-radius:4px;background:rgba(255,255,255,0.02)}
+    .rule-active{color: var(--accent)}
+    .status-badge{padding:2px 8px;border-radius:10px;font-size:11px;font-weight:500}
+    .status-active{background:rgba(34,197,94,0.1);color:#22c55e}
+    .status-inactive{background:rgba(100,116,139,0.1);color:#64748b}
+    .status-expired{background:rgba(239,68,68,0.1);color:#ef4444}
+    .status-enabled{background:rgba(34,197,94,0.1);color:#22c55e}
+    .status-disabled{background:rgba(100,116,139,0.1);color:#64748b}
+
+    /* Custom brand icon - large shield */
+    .brand-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      color: var(--accent);
+    }
+    .brand-icon i {
+      font-size: 24px;
+    }
+
+    /* Firewall icon - monochrome */
+    .icon-firewall-custom {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      color: var(--muted);
+    }
+
+    /* OVPN Global Rules icon */
+    .icon-ovpn-global {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      color: var(--muted);
+    }
+
+    /* glass terminal style */
+    .glass-terminal{
+      background:var(--glass-bg);
+      border:1px solid var(--glass-border);
+      box-shadow:0 0 12px var(--shadow-glow);
+      padding:14px;margin-top:14px;font-family:monospace;font-size:14px;white-space:pre-wrap;max-height:420px;overflow-y:auto;border-radius:8px;color:var(--text)
+    }
+
+    /* theme switcher icon */
+    .theme-toggle{cursor:pointer;padding:8px;border-radius:8px}
+    .header-right{display:flex;gap:12px;align-items:center}
+    .status-dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px}
+
+    /* Diagnostics section styles */
+    .diagnostics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .diagnostic-card {
+      background: var(--card);
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.05);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .diagnostic-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .diagnostic-card h5 {
+      margin: 0 0 8px 0;
+      color: var(--text);
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .diagnostic-card .small {
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Firewall specific styles */
+    .firewall-section { display: none; }
+    .firewall-section.active { display: block; }
+    .rules-table { margin-top: 16px; }
+    .rule-priority { width: 60px; text-align: center; }
+
+    /* Advanced form styles */
+    .form-section {
+      margin: 16px 0;
+      padding: 12px;
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 6px;
+    }
+    .form-section h5 {
+      margin: 0 0 12px 0;
+      color: var(--accent);
+      font-size: 14px;
+    }
+    .checkbox-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px;
+      margin: 8px 0;
+    }
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .checkbox-item input[type="checkbox"] {
+      margin: 0;
+    }
+    .checkbox-item label {
+      font-size: 13px;
+      color: var(--text);
+      min-width: auto;
+    }
+
+    /* Improved navigation styles */
+    .nav > li > a {
+      font-weight: 500;
+    }
+    .submenu a {
+      opacity: 0.9;
+    }
+    .nav-arrow {
+      margin-left: auto;
+      transition: transform 0.2s ease;
+    }
+    .nav li.open > a > .nav-arrow {
+      transform: rotate(180deg);
+    }
+
+    /* responsive */
+    @media (max-width:900px){ 
+      .cards{grid-template-columns:repeat(1,1fr)} 
+      .sidebar{display:none}
+      .diagnostics-grid{grid-template-columns:1fr}
+      .checkbox-group{grid-template-columns:1fr}
+    }
+  </style>
 </head>
 <body>
-    <div id="loginScreen" style="display:none"></div>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <i class="fa-solid fa-shield-halved"></i>
+        </span>
+        <span>КУРС-Лайт</span>
+      </div>
+      <ul class="nav" id="mainNav">
+        <li><a href="#" class="active" data-section="dashboard"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
 
-    <div id="mainApp" class="app">
-        <aside class="sidebar">
-            <div class="brand"><i class="fa-solid fa-shield-virus"></i> KursLight</div>
-            <ul class="nav" id="mainNav">
-                <li><a href="#" class="active" data-section="dashboard"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
-                <li><a href="#" data-section="users"><i class="fa-solid fa-users"></i> Users</a></li>
-                <li><a href="#" data-section="vpn"><i class="fa-solid fa-network-wired"></i> VPN Instances</a></li>
-                <li>
-                    <a href="#" class="has-sub" data-section="firewall"><i class="fa-solid fa-firewall"></i> Firewall <i class="fa-solid fa-caret-down" style="margin-left:auto"></i></a>
-                    <div class="submenu">
-                        <a href="#" data-subsection="aliases">Aliases</a>
-                        <a href="#" data-subsection="rules">Rules</a>
-                        <a href="#" data-subsection="groups">Groups</a>
-                    </div>
-                </li>
-                <li><a href="#" data-section="certs"><i class="fa-solid fa-certificate"></i> Certificates</a></li>
-                <li><a href="#" data-section="system"><i class="fa-solid fa-server"></i> System</a></li>
-            </ul>
-        </aside>
+        <li>
+          <a href="#" class="has-sub" data-section="firewall">
+            <span class="icon-firewall-custom">
+              <i class="fa-solid fa-fire-flame-curved"></i>
+            </span>
+            Firewall 
+            <i class="fa-solid fa-caret-down nav-arrow"></i>
+          </a>
+          <div class="submenu" id="firewall-submenu">
+            <a href="#" data-subsection="aliases"><i class="fa-solid fa-tags"></i> Aliases</a>
+            <a href="#" data-subsection="wan"><i class="fa-solid fa-globe"></i> WAN Rules</a>
+            <a href="#" data-subsection="ovpn-global">
+              <span class="icon-ovpn-global">
+                <i class="fa-solid fa-shield-halved"></i>
+              </span>
+              OVPN Global Rules
+            </a>
+          </div>
+        </li>
 
-        <main class="main">
-            <div class="header">
-                <h2 id="pageTitle">Dashboard</h2>
-                <div class="small">Пользователь: admin</div>
+        <li>
+          <a href="#" class="has-sub" data-section="openvpn"><i class="fa-solid fa-server"></i> OpenVPN <i class="fa-solid fa-caret-down nav-arrow"></i></a>
+          <div class="submenu">
+            <a href="#" data-subsection="instances"><i class="fa-solid fa-cube"></i> Instances</a>
+          </div>
+        </li>
+
+        <li>
+          <a href="#" class="has-sub" data-section="system"><i class="fa-solid fa-gear"></i> System <i class="fa-solid fa-caret-down nav-arrow"></i></a>
+          <div class="submenu" id="system-submenu">
+            <!-- Access Management -->
+            <a href="#" class="has-sub">
+              <i class="fa-solid fa-users"></i> Access Management
+              <i class="fa-solid fa-caret-down nav-arrow"></i>
+            </a>
+            <div class="submenu inner">
+              <a href="#" data-subsection="users"><i class="fa-solid fa-user"></i> Users</a>
+              <a href="#" data-subsection="groups"><i class="fa-solid fa-users-between-lines"></i> Groups</a>
             </div>
 
-            <section id="viewDashboard">
-                <div class="cards" id="metrics">
-                    <div class="card">
-                        <h4>CPU</h4>
-                        <div class="gauge" id="cpuGauge">-- %</div>
-                        <div class="small">Загрузка процессора</div>
-                    </div>
+            <!-- Trust Management -->
+            <a href="#" class="has-sub">
+              <i class="fa-solid fa-certificate"></i> Trust Management
+              <i class="fa-solid fa-caret-down nav-arrow"></i>
+            </a>
+            <div class="submenu inner">
+              <a href="#" data-subsection="certificates"><i class="fa-solid fa-certificate"></i> Certificates</a>
+              <a href="#" data-subsection="authorities"><i class="fa-solid fa-shield"></i> Certificate Authorities</a>
+            </div>
 
-                    <div class="card">
-                        <h4>Memory</h4>
-                        <div class="progress" style="margin:10px 0"><i id="memoryBar" style="width:0%"></i></div>
-                        <div class="small" id="memoryText">-- / --</div>
-                    </div>
+            <!-- Network -->
+            <a href="#" data-subsection="interfaces"><i class="fa-solid fa-network-wired"></i> Interfaces</a>
+            <a href="#" data-subsection="radius"><i class="fa-solid fa-user-shield"></i> RADIUS Servers</a>
+            
+            <!-- Appearance -->
+            <a href="#" data-subsection="appearance"><i class="fa-solid fa-palette"></i> Appearance</a>
+            
+            <!-- Diagnostics -->
+            <a href="#" class="has-sub">
+              <i class="fa-solid fa-stethoscope"></i> Diagnostics 
+              <i class="fa-solid fa-caret-down nav-arrow"></i>
+            </a>
+            <div class="submenu inner" id="diagnostics-submenu">
+              <a href="#" data-subsection="diag-arp"><i class="fa-solid fa-table"></i> ARP Table</a>
+              <a href="#" data-subsection="diag-ndp"><i class="fa-solid fa-list"></i> NDP Table</a>
+              <a href="#" data-subsection="diag-dns"><i class="fa-solid fa-magnifying-glass"></i> DNS Lookup</a>
+              <a href="#" data-subsection="diag-netstat"><i class="fa-solid fa-diagram-project"></i> Netstat</a>
+              <a href="#" data-subsection="diag-pcap"><i class="fa-solid fa-binoculars"></i> Packet Capture</a>
+              <a href="#" data-subsection="diag-ping"><i class="fa-solid fa-satellite-dish"></i> Ping</a>
+              <a href="#" data-subsection="diag-port-probe"><i class="fa-solid fa-door-open"></i> Port Probe TCP/UDP</a>
+              <a href="#" data-subsection="diag-traceroute"><i class="fa-solid fa-route"></i> Trace Route</a>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </aside>
 
-                    <div class="card">
-                        <h4>Active Connections</h4>
-                        <div class="gauge" id="activeConnections">--</div>
-                        <div class="small">Текущие VPN-соединения</div>
-                    </div>
-                </div>
+    <main class="main">
+      <div class="header">
+        <h2 id="pageTitle">Dashboard</h2>
+        <div class="header-right">
+          <div class="small">Пользователь: admin</div>
+          <div class="theme-toggle" id="themeToggle" title="Переключить тему" aria-hidden="true">
+            <i id="themeIcon" class="fa-solid fa-moon"></i>
+          </div>
+        </div>
+      </div>
 
-                <div class="card" style="margin-bottom:20px">
-                    <h4>Alerts</h4>
-                    <div id="alertsList" class="small">Нет предупреждений</div>
-                </div>
-            </section>
+      <!-- DASHBOARD -->
+      <section id="viewDashboard">
+        <div class="cards" id="metrics">
+          <div class="card"><h4>CPU</h4><div class="gauge" id="cpuGauge">-- %</div><div class="small">Загрузка процессора</div></div>
+          <div class="card"><h4>Memory</h4><div class="progress" style="margin:10px 0"><i id="memoryBar" style="width:0%"></i></div><div class="small" id="memoryText">-- / --</div></div>
+          <div class="card"><h4>Active Connections</h4><div class="gauge" id="activeConnections">--</div><div class="small">Текущие VPN-соединения</div></div>
+        </div>
+        <div class="card" style="margin-bottom:20px"><h4>Alerts</h4><div id="alertsList" class="small">Нет предупреждений</div></div>
+      </section>
 
-            <section id="viewFirewall" style="display:none">
-                <div class="card" style="margin-bottom:16px">
-                    <h4>Firewall / Aliases & Rules</h4>
-                    <div class="small">Управление алиасами и правилами фаервола (система / VPN-инстансы).</div>
-                </div>
+      <!-- FIREWALL -->
+      <section id="viewFirewall" style="display:none">
+        <div class="card" style="margin-bottom:16px">
+          <h4>Firewall</h4>
+          <div class="small">Управление алиасами и правилами фаервола.</div>
+        </div>
+        
+        <!-- Firewall Navigation -->
+        <div class="card" style="margin-bottom:16px">
+          <div style="display:flex;gap:12px;border-bottom:1px solid rgba(255,255,255,0.06);padding-bottom:8px">
+            <button class="btn firewall-nav-btn active" data-section="aliases">Aliases</button>
+            <button class="btn firewall-nav-btn" data-section="wan-rules">WAN Rules</button>
+            <button class="btn firewall-nav-btn" data-section="ovpn-rules">OVPN Global Rules</button>
+          </div>
+        </div>
 
-                <div class="card" id="aliasesCard">
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-                        <div class="small">Список алиасов</div>
-                        <div>
-                            <button id="addAliasBtn">Добавить алиас</button>
-                        </div>
-                    </div>
-                    <div style="overflow:auto">
-                        <table id="aliasesTable">
-                            <thead>
-                                <tr>
-                                    <th>Enabled</th>
-                                    <th>Name</th>
-                                    <th>Type</th>
-                                    <th>Host(s)</th>
-                                    <th>Categories</th>
-                                    <th>Content</th>
-                                    <th>Statistics</th>
-                                    <th>Description</th>
-                                    <th></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <!-- rows loaded by firewall.js -->
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+        <!-- Aliases Section -->
+        <div id="firewall-aliases" class="firewall-section active">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+              <h4><i class="fa-solid fa-tags"></i> Network Aliases</h4>
+              <button id="add-alias-btn" class="btn btn-primary">Добавить алиас</button>
+            </div>
+            <div class="small" style="margin-bottom:16px">Управление сетевыми алиасами для упрощения правил фаервола</div>
+            <div style="overflow:auto">
+              <table class="rules-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Content</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th class="actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="aliases-table-body">
+                  <tr><td colspan="6" class="small" style="text-align:center;padding:20px">Загрузка алиасов...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
 
-                <div id="rulesCard" class="card" style="margin-top:16px">
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-                        <div class="small">Rules</div>
-                        <div>
-                            <button id="addRuleGlobalBtn">Добавить правило</button>
-                        </div>
-                    </div>
+        <!-- WAN Rules Section -->
+        <div id="firewall-wan-rules" class="firewall-section">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+              <h4><i class="fa-solid fa-globe"></i> WAN Rules</h4>
+              <button id="add-wan-rule-btn" class="btn btn-primary">Добавить правило</button>
+            </div>
+            <div class="small" style="margin-bottom:16px">Управление правилами для WAN интерфейса</div>
+            <div style="overflow:auto">
+              <table class="rules-table">
+                <thead>
+                  <tr>
+                    <th class="rule-priority">Priority</th>
+                    <th>Protocol</th>
+                    <th>Source</th>
+                    <th>Destination</th>
+                    <th>Port</th>
+                    <th>Action</th>
+                    <th>Status</th>
+                    <th class="actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="wan-rules-table-body">
+                  <tr><td colspan="8" class="small" style="text-align:center;padding:20px">Загрузка правил...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
 
-                    <div class="rules-tabs" id="rulesTabs">
-                        <div class="rules-tab active" data-scope="WAN">WAN</div>
-                        <div class="rules-tab" data-scope="OVPN">OVPN</div>
-                        <!-- dynamic OVPN-instance tabs appended here -->
-                    </div>
+        <!-- OVPN Global Rules Section -->
+        <div id="firewall-ovpn-rules" class="firewall-section">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+              <h4><i class="fa-solid fa-shield-halved"></i> OVPN Global Rules</h4>
+              <button id="add-ovpn-rule-btn" class="btn btn-primary">Добавить правило</button>
+            </div>
+            <div class="small" style="margin-bottom:16px">Глобальные правила для OpenVPN трафика</div>
+            <div style="overflow:auto">
+              <table class="rules-table">
+                <thead>
+                  <tr>
+                    <th class="rule-priority">Priority</th>
+                    <th>Protocol</th>
+                    <th>Source</th>
+                    <th>Destination</th>
+                    <th>Port</th>
+                    <th>Action</th>
+                    <th>Status</th>
+                    <th class="actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="ovpn-rules-table-body">
+                  <tr><td colspan="8" class="small" style="text-align:center;padding:20px">Загрузка правил...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
 
-                    <div style="overflow:auto">
-                        <table id="rulesTable">
-                            <thead>
-                                <tr>
-                                    <th>Enabled</th><th>Name</th><th>Action</th><th>Interface</th>
-                                    <th>Direction</th><th>Protocol</th><th>Source</th><th>Destination</th><th>VPN Instance</th><th></th>
-                                </tr>
-                            </thead>
-                            <tbody></tbody>
-                        </table>
-                    </div>
-                </div>
+      <!-- OPENVPN -->
+      <section id="viewOpenVPN" style="display:none">
+        <div class="card" style="margin-bottom:16px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+            <h4><i class="fa-solid fa-server"></i> OpenVPN Instances</h4>
+            <button id="add-instance-btn" class="btn btn-primary">Добавить инстанс</button>
+          </div>
+          <div class="small" style="margin-bottom:16px">Создание и управление OpenVPN инстансами.</div>
+          <div style="overflow:auto">
+            <table id="instancesTable">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Role</th>
+                  <th>Protocol</th>
+                  <th>Port</th>
+                  <th>Status</th>
+                  <th>Description</th>
+                  <th class="actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="instances-table-body">
+                <tr><td colspan="7" class="small" style="text-align:center;padding:20px">Загрузка инстансов...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
 
-            </section>
+      <!-- System: Access Management - Users -->
+      <section id="viewUsers" style="display:none">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+            <h4><i class="fa-solid fa-user"></i> Users</h4>
+            <button id="add-user-btn" class="btn btn-primary">Добавить пользователя</button>
+          </div>
+          <div class="small" style="margin-bottom:16px">Управление пользователями системы</div>
+          <div style="overflow:auto">
+            <table id="usersTable">
+              <thead>
+                <tr>
+                  <th>Username</th>
+                  <th>Full Name</th>
+                  <th>Email</th>
+                  <th>Groups</th>
+                  <th>Status</th>
+                  <th>Last Login</th>
+                  <th class="actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="users-table-body">
+                <tr><td colspan="7" class="small" style="text-align:center;padding:20px">Загрузка пользователей...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
 
-            <section id="contentPlaceholder" style="display:none" class="card">
-                <h4>Details</h4>
-                <div class="small">Выберите раздел слева для управления.</div>
-            </section>
-        </main>
+      <!-- System: Access Management - Groups -->
+      <section id="viewGroups" style="display:none">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+            <h4><i class="fa-solid fa-users-between-lines"></i> Groups</h4>
+            <button id="add-group-btn" class="btn btn-primary">Добавить группу</button>
+          </div>
+          <div class="small" style="margin-bottom:16px">Управление группами пользователей</div>
+          <div style="overflow:auto">
+            <table id="groupsTable">
+              <thead>
+                <tr>
+                  <th>Group Name</th>
+                  <th>Description</th>
+                  <th>Members</th>
+                  <th>Permissions</th>
+                  <th class="actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="groups-table-body">
+                <tr><td colspan="5" class="small" style="text-align:center;padding:20px">Загрузка групп...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- System: Trust Management - Certificates -->
+      <section id="viewCertificates" style="display:none">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+            <h4><i class="fa-solid fa-certificate"></i> Certificates</h4>
+            <button id="add-certificate-btn" class="btn btn-primary">Выпустить сертификат</button>
+          </div>
+          <div class="small" style="margin-bottom:16px">Управление сертификатами</div>
+          <div style="overflow:auto">
+            <table id="certificatesTable">
+              <thead>
+                <tr>
+                  <th>Common Name</th>
+                  <th>Type</th>
+                  <th>Expiration</th>
+                  <th>Status</th>
+                  <th>Issued By</th>
+                  <th class="actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="certificates-table-body">
+                <tr><td colspan="6" class="small" style="text-align:center;padding:20px">Загрузка сертификатов...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- System: Trust Management - Authorities -->
+      <section id="viewAuthorities" style="display:none">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+            <h4><i class="fa-solid fa-shield"></i> Certificate Authorities</h4>
+            <div>
+              <button id="create-ca-btn" class="btn btn-primary">Создать CA</button>
+              <button id="import-ca-btn" class="btn">Импортировать CA</button>
+            </div>
+          </div>
+          <div class="small" style="margin-bottom:16px">Управление корневыми сертификатами и центрами сертификации</div>
+          <div style="overflow:auto">
+            <table id="authoritiesTable">
+              <thead>
+                <tr>
+                  <th>CA Name</th>
+                  <th>Type</th>
+                  <th>Expiration</th>
+                  <th>Status</th>
+                  <th>Certificates</th>
+                  <th class="actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="authorities-table-body">
+                <tr><td colspan="6" class="small" style="text-align:center;padding:20px">Загрузка центров сертификации...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- System: Interfaces -->
+      <section id="viewInterfaces" style="display:none">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+            <h4><i class="fa-solid fa-network-wired"></i> Network Interfaces</h4>
+            <button id="add-interface-btn" class="btn btn-primary">Добавить интерфейс</button>
+          </div>
+          <div class="small" style="margin-bottom:16px">Управление сетевыми интерфейсами</div>
+          
+          <div id="interfaces-wan-section" class="card" style="margin-bottom:16px">
+            <h4>WAN Interface Configuration</h4>
+            <div class="form-row"><label>Interface:</label><select id="wan-interface"></select></div>
+            <div class="form-row"><label>Enable Interface:</label><input type="checkbox" id="wan-enable"></div>
+            <div class="form-row"><label>Interface Type:</label>
+              <select id="wan-type"><option value="dhcp">DHCP</option><option value="static">Static</option><option value="pppoe">PPPoE</option></select>
+            </div>
+            <div class="form-row wan-static-only"><label>IPv4 Address (CIDR):</label><input type="text" id="wan-ip" placeholder="192.0.2.10/24"></div>
+            <div class="form-row wan-static-only"><label>Gateway:</label><input type="text" id="wan-gw" placeholder="192.0.2.1"></div>
+            <div class="form-row"><label>DNS Servers (comma):</label><input type="text" id="wan-dns" placeholder="1.1.1.1,8.8.8.8"></div>
+            <div class="form-row"><label>MTU:</label><input type="number" id="wan-mtu" value="1500"></div>
+            <div class="form-row"><label>MAC Override:</label><input type="text" id="wan-mac" placeholder="00:11:22:33:44:55"></div>
+            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px"><button id="wan-apply-btn" class="btn">Apply</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- System: RADIUS Servers -->
+      <section id="viewRadius" style="display:none">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+            <h4><i class="fa-solid fa-user-shield"></i> RADIUS Servers</h4>
+            <button id="add-radius-btn" class="btn btn-primary">Добавить сервер</button>
+          </div>
+          <div class="small" style="margin-bottom:16px">Список RADIUS серверов</div>
+          <div style="overflow:auto">
+            <table id="radiusTable">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Address</th>
+                  <th>Auth Port</th>
+                  <th>Acct Port</th>
+                  <th>Status</th>
+                  <th class="actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="radius-table-body">
+                <tr><td colspan="6" class="small" style="text-align:center;padding:20px">Загрузка серверов...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- System: Diagnostics -->
+      <section id="viewDiagnostics" style="display:none">
+        <div class="card">
+          <h4><i class="fa-solid fa-stethoscope"></i> Diagnostics</h4>
+          <div class="small">Выберите инструмент диагностики для запуска</div>
+          
+          <div class="diagnostics-grid">
+            <div class="diagnostic-card" data-subsection="diag-arp">
+              <h5><i class="fa-solid fa-table"></i> ARP Table</h5>
+              <div class="small">Просмотр таблицы ARP для анализа сетевых подключений</div>
+            </div>
+            
+            <div class="diagnostic-card" data-subsection="diag-ndp">
+              <h5><i class="fa-solid fa-list"></i> NDP Table</h5>
+              <div class="small">Просмотр таблицы NDP для IPv6 подключений</div>
+            </div>
+            
+            <div class="diagnostic-card" data-subsection="diag-dns">
+              <h5><i class="fa-solid fa-magnifying-glass"></i> DNS Lookup</h5>
+              <div class="small">Поиск DNS записей для доменных имен</div>
+            </div>
+            
+            <div class="diagnostic-card" data-subsection="diag-netstat">
+              <h5><i class="fa-solid fa-diagram-project"></i> Netstat</h5>
+              <div class="small">Просмотр сетевых соединений и статистики</div>
+            </div>
+            
+            <div class="diagnostic-card" data-subsection="diag-pcap">
+              <h5><i class="fa-solid fa-binoculars"></i> Packet Capture</h5>
+              <div class="small">Захват сетевых пакетов для анализа трафика</div>
+            </div>
+            
+            <div class="diagnostic-card" data-subsection="diag-ping">
+              <h5><i class="fa-solid fa-satellite-dish"></i> Ping</h5>
+              <div class="small">Проверка доступности сетевых узлов</div>
+            </div>
+            
+            <div class="diagnostic-card" data-subsection="diag-port-probe">
+              <h5><i class="fa-solid fa-door-open"></i> Port Probe</h5>
+              <div class="small">Проверка доступности TCP/UDP портов</div>
+            </div>
+            
+            <div class="diagnostic-card" data-subsection="diag-traceroute">
+              <h5><i class="fa-solid fa-route"></i> Trace Route</h5>
+              <div class="small">Трассировка маршрута к сетевому узлу</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Modals -->
+  <!-- OpenVPN Instance Modal -->
+  <div class="overlay" id="instanceModalOverlay"><div class="modal" role="dialog" aria-modal="true" style="max-width:800px">
+    <h3 id="instance-modal-title">Добавить OpenVPN инстанс</h3>
+    
+    <div class="form-section">
+      <h5>Основные настройки</h5>
+      <div class="form-row"><label>Role:</label>
+        <select id="instance-role">
+          <option value="server">Сервер</option>
+          <option value="client">Клиент</option>
+        </select>
+      </div>
+      <div class="form-row"><label>Description:</label><input type="text" id="instance-description" placeholder="Описание инстанса"></div>
+      <div class="form-row"><label>Protocol:</label>
+        <select id="instance-protocol">
+          <option value="udp">UDP</option>
+          <option value="tcp">TCP</option>
+        </select>
+      </div>
+      <div class="form-row"><label>Port number:</label><input type="number" id="instance-port" value="1194"></div>
+      <div class="form-row"><label>Type:</label>
+        <select id="instance-type">
+          <option value="tun">TUN</option>
+          <option value="tap">TAP</option>
+        </select>
+      </div>
     </div>
 
-    <script src="js/dashboard.js"></script>
-    <script src="js/firewall.js"></script>
-    <script>
-    // Навигация и подменю
-    document.querySelectorAll('.nav > li > a').forEach(a=>{
-        a.addEventListener('click', e=>{
-            const parentLi = a.closest('li');
-            const hasSub = parentLi && parentLi.querySelector('.submenu');
-            if (hasSub) {
-                parentLi.classList.toggle('open');
-                return;
-            }
-            e.preventDefault();
-            document.querySelectorAll('.nav a').forEach(n=>n.classList.remove('active'));
-            a.classList.add('active');
-            const section = a.dataset.section;
-            _showSection(section);
-        });
-    });
+    <div class="form-section">
+      <h5>Сетевые настройки</h5>
+      <div class="form-row"><label>Server (IPv4):</label><input type="text" id="instance-server-ip" placeholder="10.8.0.0/24"></div>
+      <div class="form-row"><label>Topology:</label>
+        <select id="instance-topology">
+          <option value="subnet">subnet</option>
+          <option value="net30">net30</option>
+          <option value="p2p">p2p</option>
+        </select>
+      </div>
+      <div class="form-row"><label>Local Network:</label><input type="text" id="instance-local-network" placeholder="192.168.1.0/24"></div>
+    </div>
 
-    document.querySelectorAll('.submenu a').forEach(sa=>{
-        sa.addEventListener('click', e=>{
-            e.preventDefault();
-            document.querySelectorAll('.nav a').forEach(n=>n.classList.remove('active'));
-            const parent = sa.closest('li'); if(parent){ parent.querySelector('a').classList.add('active'); }
-            sa.classList.add('active');
-            const sub = sa.dataset.subsection;
-            _showSection('firewall');
-            _showFirewallSub(sub);
-            if(typeof initFirewallUI === 'function') initFirewallUI();
-        });
-    });
+    <div class="form-section">
+      <h5>Сертификаты и безопасность</h5>
+      <div class="form-row"><label>Certificate:</label><select id="instance-certificate"></select></div>
+      <div class="form-row"><label>OpenVPN-Server:</label><input type="text" id="instance-server-name" placeholder="server1"></div>
+      <div class="form-row"><label>Certificate Depth:</label><input type="number" id="instance-cert-depth" value="1"></div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="instance-verify-remote-cert">
+        <label for="instance-verify-remote-cert">Verify Remote Certificate</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="instance-verify-client-cert">
+        <label for="instance-verify-client-cert">Verify Client Certificate</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="instance-use-ocsp">
+        <label for="instance-use-ocsp">Use OCSP (when available)</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="instance-strict-cn">
+        <label for="instance-strict-cn">Strict User/CN Matching</label>
+      </div>
+    </div>
 
-    function _showSection(name){
-        document.getElementById('pageTitle').textContent = name ? name.charAt(0).toUpperCase()+name.slice(1) : 'Dashboard';
-        document.getElementById('viewDashboard').style.display = (name === 'dashboard') ? '' : 'none';
-        document.getElementById('viewFirewall').style.display = (name === 'firewall') ? '' : 'none';
-        document.getElementById('contentPlaceholder').style.display = (!name || ['dashboard','firewall'].includes(name)) ? 'none' : '';
-    }
+    <div class="form-section">
+      <h5>Дополнительные настройки</h5>
+      <div class="form-row"><label>Renegotiate time:</label><input type="number" id="instance-reneg-time" value="3600"></div>
+      <div class="form-row"><label>Auth Token Lifetime:</label><input type="number" id="instance-auth-lifetime" value="0"></div>
+      <div class="form-row"><label>TLS static key:</label><input type="text" id="instance-tls-key" placeholder="[crypt]"></div>
+      
+      <h5 style="margin-top:12px">Options:</h5>
+      <div class="checkbox-group">
+        <div class="checkbox-item">
+          <input type="checkbox" id="instance-opt-block-ipv6">
+          <label for="instance-opt-block-ipv6">block-ipv6</label>
+        </div>
+        <div class="checkbox-item">
+          <input type="checkbox" id="instance-opt-client-to-client">
+          <label for="instance-opt-client-to-client">client-to-client</label>
+        </div>
+        <div class="checkbox-item">
+          <input type="checkbox" id="instance-opt-duplicate-cn">
+          <label for="instance-opt-duplicate-cn">duplicate-cn</label>
+        </div>
+        <div class="checkbox-item">
+          <input type="checkbox" id="instance-opt-float">
+          <label for="instance-opt-float">float</label>
+        </div>
+        <div class="checkbox-item">
+          <input type="checkbox" id="instance-opt-passtos">
+          <label for="instance-opt-passtos">passtos</label>
+        </div>
+      </div>
+    </div>
 
-    function _showFirewallSub(sub){
-        // rules/aliases handled in firewall.js
-    }
+    <div class="form-section">
+      <h5>Push Options</h5>
+      <div class="checkbox-group">
+        <div class="checkbox-item">
+          <input type="checkbox" id="instance-push-block-ipv6">
+          <label for="instance-push-block-ipv6">push block-ipv6</label>
+        </div>
+        <div class="checkbox-item">
+          <input type="checkbox" id="instance-push-block-outside-dns">
+          <label for="instance-push-block-outside-dns">push block-outside-dns</label>
+        </div>
+        <div class="checkbox-item">
+          <input type="checkbox" id="instance-push-register-dns">
+          <label for="instance-push-register-dns">push register-dns</label>
+        </div>
+      </div>
+      <div class="form-row"><label>Redirect gateway:</label>
+        <select id="instance-redirect-gateway">
+          <option value="0">Disabled</option>
+          <option value="1">Enabled</option>
+          <option value="2">Enabled with IPv6</option>
+        </select>
+      </div>
+      <div class="form-row"><label>DNS Servers:</label><input type="text" id="instance-dns-servers" placeholder="8.8.8.8,1.1.1.1"></div>
+      <div class="form-row"><label>NTP Servers:</label><input type="text" id="instance-ntp-servers" placeholder="pool.ntp.org"></div>
+    </div>
 
-    if(typeof startLiveMetrics === 'function') startLiveMetrics();
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+      <button class="btn" id="cancel-instance-btn">Cancel</button>
+      <button class="btn btn-primary" id="save-instance-btn">Create Instance</button>
+    </div>
+  </div></div>
 
-    // addRuleGlobalBtn bound in firewall.js.initFirewallUI() but keep safe fallback
-    document.getElementById('addRuleGlobalBtn')?.addEventListener('click', ()=> {
-        if(typeof openRuleForm === 'function') openRuleForm();
-    });
-    </script>
+  <!-- Diagnostics modal -->
+  <div class="overlay" id="diagnosticOverlay"><div class="modal" role="dialog" aria-modal="true" id="diagnostic-modal">
+    <h3 id="diagnostic-title">Diagnostics</h3>
+    <div id="diagnostic-input-area"></div>
+    <pre id="diagnostic-output" class="glass-terminal"></pre>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+      <button class="btn" id="diagnostic-exec-btn">Run</button>
+      <button class="btn" id="diagnostic-close-btn">Close</button>
+    </div>
+  </div></div>
+
+  <!-- Appearance modal -->
+  <div class="overlay" id="appearanceOverlay"><div class="modal" role="dialog" aria-modal="true">
+    <h3>Appearance</h3>
+    <div class="form-row"><label>Theme</label>
+      <select id="appearance-theme-select">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+      </select>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+      <button class="btn" id="appearance-cancel">Cancel</button>
+      <button class="btn btn-primary" id="appearance-save">Save</button>
+    </div>
+  </div></div>
+
+ <!-- Подключение модульных JS файлов -->
+  <script src="js/core.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/firewall.js"></script>
+  <script src="js/openvpn.js"></script>
+  <script src="js/system.js"></script>
+  <script src="js/diagnostics.js"></script>
+  
 </body>
 </html>

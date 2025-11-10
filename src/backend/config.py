@@ -3,6 +3,8 @@ import platform
 from pathlib import Path
 from typing import Dict, Any
 
+import base64
+import secrets
 
 class ConfigurationError(Exception):
     """Ошибка конфигурации приложения"""
@@ -17,6 +19,7 @@ class Config:
         self._setup_paths()
         self._setup_database()
         self._setup_security()
+        self._setup_extra()
         self.validate()
 
     def _load_from_env(self):
@@ -66,15 +69,15 @@ class Config:
 
     def _setup_paths(self):
         """Настройка путей к директориям"""
-        self.CONFIG_DIR = self.BASE_DIR / 'config'
-        self.CA_DIR = self.BASE_DIR / 'ca'
-        self.OPENVPN_DIR = self.BASE_DIR / 'openvpn'
-        self.FRONTEND_DIR = self.BASE_DIR / 'frontend'
-        self.SSL_DIR = self.BASE_DIR / 'ssl'
-        self.CERTS_DIR = self.BASE_DIR / 'certs'
-        self.LOGS_DIR = self.BASE_DIR / 'logs'
-        self.BACKUPS_DIR = self.BASE_DIR / 'backups'
-        self.TEMP_DIR = self.BASE_DIR / 'temp'
+        self.CONFIG_DIR = Path(self.BASE_DIR) / 'config'
+        self.CA_DIR = Path(self.BASE_DIR) / 'ca'
+        self.OPENVPN_DIR = Path(self.BASE_DIR) / 'openvpn'
+        self.FRONTEND_DIR = Path(self.BASE_DIR) / 'frontend'
+        self.SSL_DIR = Path(self.BASE_DIR) / 'ssl'
+        self.CERTS_DIR = Path(self.BASE_DIR) / 'certs'
+        self.LOGS_DIR = Path(self.BASE_DIR) / 'logs'
+        self.BACKUPS_DIR = Path(self.BASE_DIR) / 'backups'
+        self.TEMP_DIR = Path(self.BASE_DIR) / 'temp'
 
         # Файлы конфигурации
         self.CONFIG_FILE = self.CONFIG_DIR / 'config.xml'
@@ -111,6 +114,28 @@ class Config:
         self.RATE_LIMIT_REQUESTS = int(os.getenv('KL_RATE_LIMIT_REQUESTS', '100'))
         self.RATE_LIMIT_WINDOW = int(os.getenv('KL_RATE_LIMIT_WINDOW', '900'))  # 15 минут
 
+    def _setup_extra(self):
+        """Дополнительные параметры: MASTER_KEY, токены, openvpn runtime paths"""
+        # MASTER_KEY for Fernet (must be a urlsafe_base64 32-byte key)
+        env_master = os.getenv('KL_MASTER_KEY', None)
+        if env_master:
+            self.MASTER_KEY = env_master
+        else:
+            # generate dev-only key; production must set KL_MASTER_KEY
+            self.MASTER_KEY = base64.urlsafe_b64encode(secrets.token_bytes(32)).decode('utf-8')
+
+        # token TTL for private key download (seconds)
+        self.KEY_DOWNLOAD_TTL = int(os.getenv('KL_KEY_DOWNLOAD_TTL', str(60*10)))  # 10 minutes default
+
+        # CRL path
+        self.CRL_PATH = self.SSL_DIR / "crl.pem"
+
+        # OpenVPN operational params
+        self.OPENVPN_STATUS_FILE = Path(os.getenv('KL_OPENVPN_STATUS_FILE', str(self.OPENVPN_DIR / 'openvpn-status.log')))
+        self.OPENVPN_REMOTE = os.getenv('KL_OPENVPN_REMOTE', 'vpn.example.com')
+        self.OPENVPN_PORT = int(os.getenv('KL_OPENVPN_PORT', '1194'))
+        self.OPENVPN_PROTO = os.getenv('KL_OPENVPN_PROTO', 'udp')
+
     def validate(self):
         """Проверить обязательные настройки. В production — ошибки, в dev — предупреждения."""
         errors = []
@@ -130,7 +155,7 @@ class Config:
 
         # Ensure base dir exists or can be created
         try:
-            self.BASE_DIR.mkdir(parents=True, exist_ok=True)
+            Path(self.BASE_DIR).mkdir(parents=True, exist_ok=True)
         except Exception as e:
             errors.append(f"Cannot create BASE_DIR {self.BASE_DIR}: {e}")
 
