@@ -1,0 +1,72 @@
+<div class="overlay" id="siemModalOverlay">
+  <div class="modal" role="dialog" aria-modal="true" style="max-width:600px">
+    <h3 id="siem-modal-title">Add SIEM Server</h3>
+    
+    <div class="form-section">
+      <h5>Basic Configuration</h5>
+      <div class="form-row">
+        <label>Server Name</label>
+        <input type="text" id="siem_name" placeholder="Primary SIEM">
+      </div>
+      <div class="form-row">
+        <label>Host/IP Address</label>
+        <input type="text" id="siem_host" placeholder="192.168.1.100">
+      </div>
+      <div class="form-row">
+        <label>Port</label>
+        <input type="number" id="siem_port" value="514" min="1" max="65535">
+      </div>
+      <div class="form-row">
+        <label>Protocol</label>
+        <select id="siem_protocol">
+          <option value="udp">UDP</option>
+          <option value="tcp">TCP</option>
+          <option value="tls">TLS</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h5>Log Facilities</h5>
+      <div class="checkbox-group" style="grid-template-columns: 1fr 1fr;">
+        <div class="checkbox-item">
+          <input type="checkbox" id="siem_log_firewall">
+          <label for="siem_log_firewall">Firewall</label>
+        </div>
+        <div class="checkbox-item">
+          <input type="checkbox" id="siem_log_openvpn">
+          <label for="siem_log_openvpn">OpenVPN</label>
+        </div>
+        <div class="checkbox-item">
+          <input type="checkbox" id="siem_log_system">
+          <label for="siem_log_system">System</label>
+        </div>
+        <div class="checkbox-item">
+          <input type="checkbox" id="siem_log_auth">
+          <label for="siem_log_auth">Authentication</label>
+        </div>
+        <div class="checkbox-item">
+          <input type="checkbox" id="siem_log_network">
+          <label for="siem_log_network">Network</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h5>Advanced Settings</h5>
+      <div class="form-row">
+        <label>Custom Filters</label>
+        <textarea id="siem_filters" placeholder="facility.level;facility.level" style="height:80px"></textarea>
+      </div>
+      <div class="form-row">
+        <label>Enabled</label>
+        <input type="checkbox" id="siem_enabled" checked>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+      <button class="btn" id="siem_cancel">Cancel</button>
+      <button class="btn btn-primary" id="siem_save">Create Server</button>
+    </div>
+  </div>
+</div>

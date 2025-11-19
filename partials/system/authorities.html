@@ -1,0 +1,27 @@
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+    <h4><i class="fa-solid fa-shield"></i> Certificate Authorities</h4>
+    <div>
+      <button id="create-ca-btn" class="btn btn-primary">Создать CA</button>
+      <button id="import-ca-btn" class="btn">Импортировать CA</button>
+    </div>
+  </div>
+  <div class="small" style="margin-bottom:16px">Управление корневыми сертификатами и центрами сертификации</div>
+  <div style="overflow:auto">
+    <table id="authoritiesTable">
+      <thead>
+        <tr>
+          <th>CA Name</th>
+          <th>Type</th>
+          <th>Expiration</th>
+          <th>Status</th>
+          <th>Certificates</th>
+          <th class="actions">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="authorities-table-body">
+        <tr><td colspan="6" class="small" style="text-align:center;padding:20px">Загрузка центров сертификации...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>

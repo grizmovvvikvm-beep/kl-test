@@ -1,0 +1,144 @@
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+    <h4><i class="fa-solid fa-stethoscope"></i> Firewall Diagnostics</h4>
+  </div>
+  
+  <!-- Rule Testing Tool -->
+  <div class="card" style="margin-bottom:16px">
+    <h5>Rule Testing Tool</h5>
+    <div class="small" style="margin-bottom:12px">Test if an IP address matches any firewall rules</div>
+    
+    <div class="form-row">
+      <label>IP Address:</label>
+      <input type="text" id="test-ip" placeholder="192.168.1.1" style="flex:1">
+    </div>
+    <div class="form-row">
+      <label>Port (optional):</label>
+      <input type="number" id="test-port" placeholder="80" style="flex:1">
+    </div>
+    <div class="form-row">
+      <label>Protocol:</label>
+      <select id="test-protocol" style="flex:1">
+        <option value="any">Any</option>
+        <option value="tcp">TCP</option>
+        <option value="udp">UDP</option>
+        <option value="icmp">ICMP</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label>Direction:</label>
+      <select id="test-direction" style="flex:1">
+        <option value="incoming">Incoming</option>
+        <option value="outgoing">Outgoing</option>
+        <option value="both">Both Directions</option>
+      </select>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px">
+      <button class="btn btn-primary" id="test-rule-btn">Test Rules</button>
+      <button class="btn" id="advanced-test-btn">Advanced Test</button>
+    </div>
+    
+    <div id="rule-test-results" style="margin-top:12px"></div>
+  </div>
+
+  <!-- Traffic Simulation -->
+  <div class="card" style="margin-bottom:16px">
+    <h5>Traffic Simulation</h5>
+    <div class="small" style="margin-bottom:12px">Simulate network traffic through firewall rules</div>
+    
+    <div class="traffic-simulation">
+      <div class="form-row">
+        <label>Source IP:</label>
+        <input type="text" id="sim-source-ip" placeholder="192.168.1.100" style="flex:1">
+      </div>
+      <div class="form-row">
+        <label>Destination IP:</label>
+        <input type="text" id="sim-dest-ip" placeholder="8.8.8.8" style="flex:1">
+      </div>
+      <div class="form-row">
+        <label>Protocol:</label>
+        <select id="sim-protocol" style="flex:1">
+          <option value="tcp">TCP</option>
+          <option value="udp">UDP</option>
+          <option value="icmp">ICMP</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Source Port:</label>
+        <input type="number" id="sim-source-port" placeholder="1024" style="flex:1">
+      </div>
+      <div class="form-row">
+        <label>Destination Port:</label>
+        <input type="number" id="sim-dest-port" placeholder="80" style="flex:1">
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px">
+        <button class="btn btn-primary" id="simulate-traffic-btn">Simulate Traffic</button>
+      </div>
+      
+      <div id="simulation-results" class="simulation-result" style="display:none"></div>
+    </div>
+  </div>
+
+  <!-- Performance Testing -->
+  <div class="card" style="margin-bottom:16px">
+    <h5>Rule Performance Testing</h5>
+    <div class="small" style="margin-bottom:12px">Test firewall rule processing performance</div>
+    
+    <div class="form-row">
+      <label>Test Iterations:</label>
+      <input type="number" id="perf-iterations" value="1000" min="100" max="100000" style="flex:1">
+    </div>
+    <div class="form-row">
+      <label>Test Type:</label>
+      <select id="perf-test-type" style="flex:1">
+        <option value="sequential">Sequential Rule Matching</option>
+        <option value="random">Random IP Matching</option>
+        <option value="worst-case">Worst-case Scenario</option>
+      </select>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px">
+      <button class="btn btn-primary" id="run-performance-test">Run Performance Test</button>
+    </div>
+    
+    <div id="performance-results" style="margin-top:12px"></div>
+  </div>
+
+  <!-- Firewall Statistics -->
+  <div class="card" style="margin-bottom:16px">
+    <h5>Firewall Statistics</h5>
+    <div class="small" style="margin-bottom:12px">Current firewall state and metrics</div>
+    
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:12px">
+      <div class="chip">Total Rules: <span id="total-rules">0</span></div>
+      <div class="chip">Active Rules: <span id="active-rules">0</span></div>
+      <div class="chip">WAN Rules: <span id="wan-rules-count">0</span></div>
+      <div class="chip">OVPN Rules: <span id="ovpn-rules-count">0</span></div>
+    </div>
+    
+    <div style="margin-top:12px">
+      <button class="btn btn-sm" id="refresh-stats-btn">Refresh Statistics</button>
+      <button class="btn btn-sm" id="flush-rules-btn">Flush Rule Cache</button>
+      <button class="btn btn-sm" id="detect-conflicts-btn">Detect Rule Conflicts</button>
+    </div>
+
+    <div id="conflict-results" style="margin-top:12px"></div>
+  </div>
+
+  <!-- Rule Validation -->
+  <div class="card">
+    <h5>Rule Validation & Optimization</h5>
+    <div class="small" style="margin-bottom:12px">Validate firewall rule syntax and detect optimization opportunities</div>
+    
+    <div class="form-row">
+      <label>Rule to Validate:</label>
+      <textarea id="rule-to-validate" placeholder="Example: allow tcp from 192.168.1.0/24 to any port 80" style="height:80px;flex:1"></textarea>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px">
+      <button class="btn btn-primary" id="validate-rule-btn">Validate Rule</button>
+      <button class="btn" id="optimize-rules-btn">Optimize All Rules</button>
+    </div>
+    
+    <div id="validation-results" style="margin-top:12px"></div>
+    <div id="optimization-results" style="margin-top:12px"></div>
+  </div>
+</div>

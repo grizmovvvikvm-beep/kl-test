@@ -1,0 +1,26 @@
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+    <h4><span class="icon-ovpn-global-rules" style="width:20px;height:20px;margin-right:8px"></span> OVPN Global Rules</h4>
+    <button id="add-ovpn-rule-btn" class="btn btn-primary">Добавить правило</button>
+  </div>
+  <div class="small" style="margin-bottom:16px">Глобальные правила для OpenVPN трафика</div>
+  <div style="overflow:auto">
+    <table class="rules-table">
+      <thead>
+        <tr>
+          <th class="rule-priority">Priority</th>
+          <th>Protocol</th>
+          <th>Source</th>
+          <th>Destination</th>
+          <th>Port</th>
+          <th>Action</th>
+          <th>Status</th>
+          <th class="actions">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="ovpn-rules-table-body">
+        <tr><td colspan="8" class="small" style="text-align:center;padding:20px">Загрузка правил...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>

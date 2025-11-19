@@ -1,0 +1,114 @@
+<!-- partials/servers/oauth.html -->
+<div class="section-header">
+    <h4>OAuth 2.0 Providers</h4>
+    <button class="btn btn-primary" onclick="Servers.openOAuthModal()">
+        <i class="fa-solid fa-plus"></i> Add OAuth Provider
+    </button>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5>OAuth 2.0 Configuration</h5>
+        <div class="card-actions">
+            <button class="btn btn-sm" onclick="Servers.loadOAuthServers()" title="Refresh">
+                <i class="fa-solid fa-refresh"></i>
+            </button>
+            <button class="btn btn-sm btn-info" onclick="Servers.testOAuthFlow()" title="Test OAuth Flow">
+                <i class="fa-solid fa-vial"></i> Test Flow
+            </button>
+        </div>
+    </div>
+    
+    <div class="card-body">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Provider Type</th>
+                    <th>Client ID</th>
+                    <th>Authorization URL</th>
+                    <th>Scopes</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="oauth-servers-list">
+                <tr>
+                    <td colspan="7" class="text-center">
+                        <div class="loading-spinner">
+                            <i class="fa-solid fa-spinner fa-spin"></i>
+                            <span>Loading OAuth providers...</span>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5>OAuth 2.0 Flow Tester</h5>
+    </div>
+    <div class="card-body">
+        <div class="form-row">
+            <label>Select Provider:</label>
+            <select id="oauth-test-provider" class="form-control">
+                <option value="">-- Select Provider --</option>
+            </select>
+        </div>
+        
+        <div class="form-row">
+            <label>Test Parameters:</label>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <input type="text" id="oauth-test-state" placeholder="State parameter" class="form-control">
+                <input type="text" id="oauth-test-nonce" placeholder="Nonce parameter" class="form-control">
+            </div>
+        </div>
+        
+        <div class="form-row">
+            <label>Actions:</label>
+            <div style="display: flex; gap: 10px;">
+                <button class="btn btn-sm btn-primary" onclick="Servers.initiateOAuthTest()">
+                    <i class="fa-solid fa-rocket"></i> Initiate Auth
+                </button>
+                <button class="btn btn-sm btn-success" onclick="Servers.validateOAuthToken()">
+                    <i class="fa-solid fa-check"></i> Validate Token
+                </button>
+                <button class="btn btn-sm btn-warning" onclick="Servers.refreshOAuthToken()">
+                    <i class="fa-solid fa-arrows-rotate"></i> Refresh Token
+                </button>
+            </div>
+        </div>
+        
+        <div id="oauth-test-results" style="margin-top: 15px;">
+            <pre id="oauth-test-output" class="glass-terminal" style="height: 200px; display: none;"></pre>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5>OAuth 2.0 Statistics</h5>
+    </div>
+    <div class="card-body">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-value" id="oauth-total-logins">0</div>
+                <div class="stat-label">Total Logins</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="oauth-active-tokens">0</div>
+                <div class="stat-label">Active Tokens</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="oauth-failed-auth">0</div>
+                <div class="stat-label">Failed Auth</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="oauth-success-rate">0%</div>
+                <div class="stat-label">Success Rate</div>
+            </div>
+        </div>
+    </div>
+</div>

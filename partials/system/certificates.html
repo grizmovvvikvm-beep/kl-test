@@ -1,0 +1,24 @@
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+    <h4><i class="fa-solid fa-certificate"></i> Certificates</h4>
+    <button id="add-certificate-btn" class="btn btn-primary">Выпустить сертификат</button>
+  </div>
+  <div class="small" style="margin-bottom:16px">Управление сертификатами</div>
+  <div style="overflow:auto">
+    <table id="certificatesTable">
+      <thead>
+        <tr>
+          <th>Common Name</th>
+          <th>Type</th>
+          <th>Expiration</th>
+          <th>Status</th>
+          <th>Issued By</th>
+          <th class="actions">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="certificates-table-body">
+        <tr><td colspan="6" class="small" style="text-align:center;padding:20px">Загрузка сертификатов...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>

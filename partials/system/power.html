@@ -1,0 +1,33 @@
+<div class="card">
+  <h4><i class="fa-solid fa-power-off"></i> Power Management</h4>
+  <div class="small" style="margin-bottom:16px">Управление питанием сервера</div>
+  
+  <div class="power-actions">
+    <div class="power-card">
+      <div class="power-icon">
+        <i class="fa-solid fa-rotate"></i>
+      </div>
+      <h4>Restart Services</h4>
+      <div class="small">Перезапуск всех системных сервисов без перезагрузки сервера</div>
+      <button class="btn btn-warning btn-sm" id="restart-services-btn">Restart Services</button>
+    </div>
+    
+    <div class="power-card warning">
+      <div class="power-icon">
+        <i class="fa-solid fa-arrows-rotate"></i>
+      </div>
+      <h4>Restart Server</h4>
+      <div class="small">Полная перезагрузка сервера. Все сервисы будут остановлены и перезапущены</div>
+      <button class="btn btn-warning btn-sm" id="restart-server-btn">Restart Server</button>
+    </div>
+    
+    <div class="power-card danger">
+      <div class="power-icon">
+        <i class="fa-solid fa-power-off"></i>
+      </div>
+      <h4>Shutdown Server</h4>
+      <div class="small">Полное выключение сервера. Все сервисы будут остановлены</div>
+      <button class="btn btn-danger btn-sm" id="shutdown-server-btn">Shutdown Server</button>
+    </div>
+  </div>
+</div>

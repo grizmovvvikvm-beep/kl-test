@@ -1,0 +1,70 @@
+<!-- partials/servers/radius.html -->
+<div class="section-header">
+    <h4>RADIUS Servers</h4>
+    <button class="btn btn-primary" onclick="Servers.openRadiusModal()">
+        <i class="fa-solid fa-plus"></i> Add RADIUS Server
+    </button>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5>RADIUS Server Configuration</h5>
+        <div class="card-actions">
+            <button class="btn btn-sm" onclick="Servers.loadRadiusServers()" title="Refresh">
+                <i class="fa-solid fa-refresh"></i>
+            </button>
+        </div>
+    </div>
+    
+    <div class="card-body">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Host</th>
+                    <th>Port</th>
+                    <th>Protocol</th>
+                    <th>Status</th>
+                    <th>Last Check</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="radius-servers-list">
+                <tr>
+                    <td colspan="7" class="text-center">
+                        <div class="loading-spinner">
+                            <i class="fa-solid fa-spinner fa-spin"></i>
+                            <span>Loading RADIUS servers...</span>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5>RADIUS Statistics</h5>
+    </div>
+    <div class="card-body">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-value" id="radius-total-requests">0</div>
+                <div class="stat-label">Total Requests</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="radius-successful-auth">0</div>
+                <div class="stat-label">Successful Auth</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="radius-failed-auth">0</div>
+                <div class="stat-label">Failed Auth</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="radius-active-servers">0</div>
+                <div class="stat-label">Active Servers</div>
+            </div>
+        </div>
+    </div>
+</div>

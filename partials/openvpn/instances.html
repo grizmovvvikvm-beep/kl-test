@@ -1,0 +1,25 @@
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+    <h4><i class="fa-solid fa-server"></i> OpenVPN Instances</h4>
+    <button id="add-instance-btn" class="btn btn-primary">Добавить инстанс</button>
+  </div>
+  <div class="small" style="margin-bottom:16px">Создание и управление OpenVPN инстансами.</div>
+  <div style="overflow:auto">
+    <table id="instancesTable">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Role</th>
+          <th>Protocol</th>
+          <th>Port</th>
+          <th>Status</th>
+          <th>Description</th>
+          <th class="actions">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="instances-table-body">
+        <tr><td colspan="7" class="small" style="text-align:center;padding:20px">Загрузка инстансов...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>

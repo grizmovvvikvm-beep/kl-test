@@ -1,0 +1,26 @@
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+    <h4><i class="fa-solid fa-chart-line"></i> SIEM Integration</h4>
+    <button id="add-siem-btn" class="btn btn-primary">Add SIEM Server</button>
+  </div>
+  <div class="small" style="margin-bottom:16px">Configure syslog servers for log collection and analysis</div>
+  <div style="overflow:auto">
+    <table id="siemTable">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Host</th>
+          <th>Port</th>
+          <th>Protocol</th>
+          <th>Log Facilities</th>
+          <th>Status</th>
+          <th>Last Update</th>
+          <th class="actions">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="siem-table-body">
+        <tr><td colspan="8" class="small" style="text-align:center;padding:20px">Loading SIEM servers...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,51 @@
+<!-- oauth-modal.html -->
+<div class="overlay" id="oauthModalOverlay">
+  <div class="modal" role="dialog" aria-modal="true" style="max-width:600px">
+    <h3 id="oauth-modal-title">Add OAuth 2.0 Server</h3>
+    
+    <div class="form-section">
+      <h5>Provider Configuration</h5>
+      <div class="form-row">
+        <label>Server Name:</label>
+        <input type="text" id="oauth-name" placeholder="OAuth 2.0 Server">
+      </div>
+      <div class="form-row">
+        <label>Client ID:</label>
+        <input type="text" id="oauth-client-id" placeholder="Your client ID">
+      </div>
+      <div class="form-row">
+        <label>Client Secret:</label>
+        <input type="password" id="oauth-client-secret" placeholder="Your client secret">
+      </div>
+      <div class="form-row">
+        <label>Authorization URL:</label>
+        <input type="url" id="oauth-auth-url" placeholder="https://provider.com/oauth/authorize">
+      </div>
+      <div class="form-row">
+        <label>Token URL:</label>
+        <input type="url" id="oauth-token-url" placeholder="https://provider.com/oauth/token">
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h5>Scopes & Settings</h5>
+      <div class="form-row">
+        <label>Scopes:</label>
+        <input type="text" id="oauth-scopes" value="openid profile email" placeholder="openid profile email">
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="oauth-pkce" checked>
+        <label for="oauth-pkce">Use PKCE</label>
+      </div>
+      <div class="form-row">
+        <label>Redirect URI:</label>
+        <input type="url" id="oauth-redirect-uri" value="https://your-firewall.com/oauth/callback" readonly style="background:#f5f5f5">
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+      <button class="btn" id="oauth-cancel-btn">Cancel</button>
+      <button class="btn btn-primary" id="oauth-save-btn">Create Server</button>
+    </div>
+  </div>
+</div>

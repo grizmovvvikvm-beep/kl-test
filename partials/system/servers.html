@@ -1,0 +1,109 @@
+<div class="section-content" data-section="servers">
+  <!-- RADIUS Servers -->
+  <div class="card" id="radius-section">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <h4><i class="fa-solid fa-user-shield"></i> RADIUS Servers</h4>
+      <button id="add-radius-btn" class="btn btn-primary">Добавить сервер</button>
+    </div>
+    <div class="small" style="margin-bottom:16px">Управление RADIUS серверами аутентификации</div>
+    <div style="overflow:auto">
+      <table id="radiusTable">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Address</th>
+            <th>Auth Port</th>
+            <th>Acct Port</th>
+            <th>Secret</th>
+            <th>Status</th>
+            <th class="actions">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="radius-table-body">
+          <tr><td colspan="7" class="small" style="text-align:center;padding:20px">Загрузка RADIUS серверов...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- LDAPS Servers -->
+  <div class="card" id="ldaps-section">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <h4><i class="fa-solid fa-key"></i> LDAPS Servers</h4>
+      <button id="add-ldaps-btn" class="btn btn-primary">Добавить сервер</button>
+    </div>
+    <div class="small" style="margin-bottom:16px">Настройка LDAP over SSL серверов</div>
+    <div style="overflow:auto">
+      <table id="ldapsTable">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Server URL</th>
+            <th>Port</th>
+            <th>Base DN</th>
+            <th>Bind DN</th>
+            <th>Status</th>
+            <th class="actions">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="ldaps-table-body">
+          <tr><td colspan="7" class="small" style="text-align:center;padding:20px">Загрузка LDAPS серверов...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ALD Pro -->
+  <div class="card" id="ald-pro-section">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <h4><i class="fa-solid fa-shield-alt"></i> ALD Pro</h4>
+      <button id="add-ald-btn" class="btn btn-primary">Добавить конфигурацию</button>
+    </div>
+    <div class="small" style="margin-bottom:16px">Управление ALD Pro серверами и настройками</div>
+    <div style="overflow:auto">
+      <table id="aldTable">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Server Address</th>
+            <th>API Key</th>
+            <th>Version</th>
+            <th>Last Sync</th>
+            <th>Status</th>
+            <th class="actions">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="ald-table-body">
+          <tr><td colspan="7" class="small" style="text-align:center;padding:20px">Загрузка ALD Pro конфигураций...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- OAuth 2.0 -->
+  <div class="card" id="oauth-section">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <h4><i class="fa-solid fa-right-to-bracket"></i> OAuth 2.0</h4>
+      <button id="add-oauth-btn" class="btn btn-primary">Добавить провайдер</button>
+    </div>
+    <div class="small" style="margin-bottom:16px">Настройка OAuth 2.0 провайдеров аутентификации</div>
+    <div style="overflow:auto">
+      <table id="oauthTable">
+        <thead>
+          <tr>
+            <th>Provider</th>
+            <th>Client ID</th>
+            <th>Authorization URL</th>
+            <th>Token URL</th>
+            <th>Scope</th>
+            <th>Status</th>
+            <th class="actions">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="oauth-table-body">
+          <tr><td colspan="7" class="small" style="text-align:center;padding:20px">Загрузка OAuth 2.0 провайдеров...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

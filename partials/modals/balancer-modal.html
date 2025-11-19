@@ -1,0 +1,92 @@
+<div class="overlay" id="balancerModalOverlay">
+  <div class="modal" role="dialog" aria-modal="true" style="max-width:800px">
+    <h3 id="balancer-modal-title">Add Load Balancer</h3>
+    
+    <div class="form-section">
+      <h5>Basic Configuration</h5>
+      <div class="form-row"><label>Name:</label><input type="text" id="balancer-name" placeholder="sip-balancer"></div>
+      <div class="form-row"><label>Type:</label>
+        <select id="balancer-type">
+          <option value="udp-broker">UDP Connection Broker</option>
+          <option value="tcp-proxy">TCP Proxy</option>
+          <option value="dns-balancer">DNS Balancer</option>
+        </select>
+      </div>
+      <div class="form-row"><label>Protocol:</label>
+        <select id="balancer-protocol">
+          <option value="udp">UDP</option>
+          <option value="tcp">TCP</option>
+        </select>
+      </div>
+      <div class="form-row"><label>Port:</label><input type="number" id="balancer-port" value="5060"></div>
+      <div class="form-row"><label>Algorithm:</label>
+        <select id="balancer-algorithm">
+          <option value="round-robin">Round Robin</option>
+          <option value="weighted-round-robin">Weighted Round Robin</option>
+          <option value="least-connections">Least Connections</option>
+          <option value="ip-hash">IP Hash</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h5>Backend Servers</h5>
+      <div id="backend-servers-list">
+        <div class="form-row backend-server">
+          <input type="text" placeholder="192.168.1.10" class="backend-ip">
+          <input type="number" placeholder="5060" value="5060" class="backend-port">
+          <input type="number" placeholder="1" value="1" min="1" max="10" class="backend-weight">
+          <button class="btn btn-danger btn-sm remove-backend"><i class="fa-solid fa-trash"></i></button>
+        </div>
+      </div>
+      <button class="btn btn-sm" id="add-backend-btn" style="margin-top:8px">Add Backend</button>
+    </div>
+
+    <div class="form-section">
+      <h5>Health Check</h5>
+      <div class="form-row">
+        <label>Enable Health Checks:</label>
+        <input type="checkbox" id="health-check-enabled" checked>
+      </div>
+      <div class="form-row">
+        <label>Check Method:</label>
+        <select id="health-check-method">
+          <option value="udp-ping">UDP Ping</option>
+          <option value="tcp-connect">TCP Connect</option>
+          <option value="custom">Custom Protocol</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Check Interval:</label>
+        <input type="number" id="health-check-interval-modal" value="30" min="5" max="300">
+        <span class="small-muted">seconds</span>
+      </div>
+      <div class="form-row">
+        <label>Timeout:</label>
+        <input type="number" id="health-check-timeout" value="5" min="1" max="30">
+        <span class="small-muted">seconds</span>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h5>Advanced Settings</h5>
+      <div class="form-row">
+        <label>Session Persistence:</label>
+        <input type="checkbox" id="session-persistence" checked>
+      </div>
+      <div class="form-row">
+        <label>Connection Limit:</label>
+        <input type="number" id="connection-limit" value="1000" min="1" max="10000">
+      </div>
+      <div class="form-row">
+        <label>Enable Logging:</label>
+        <input type="checkbox" id="balancer-logging">
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+      <button class="btn" id="cancel-balancer-btn">Cancel</button>
+      <button class="btn btn-primary" id="save-balancer-btn">Create Balancer</button>
+    </div>
+  </div>
+</div>

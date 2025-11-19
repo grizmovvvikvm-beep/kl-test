@@ -1,0 +1,22 @@
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+    <h4><i class="fa-solid fa-network-wired"></i> Network Interfaces</h4>
+    <button id="add-interface-btn" class="btn btn-primary">Добавить интерфейс</button>
+  </div>
+  <div class="small" style="margin-bottom:16px">Управление сетевыми интерфейсами</div>
+  
+  <div id="interfaces-wan-section" class="card" style="margin-bottom:16px">
+    <h4>WAN Interface Configuration</h4>
+    <div class="form-row"><label>Interface:</label><select id="wan-interface"></select></div>
+    <div class="form-row"><label>Enable Interface:</label><input type="checkbox" id="wan-enable"></div>
+    <div class="form-row"><label>Interface Type:</label>
+      <select id="wan-type"><option value="dhcp">DHCP</option><option value="static">Static</option><option value="pppoe">PPPoE</option></select>
+    </div>
+    <div class="form-row wan-static-only"><label>IPv4 Address (CIDR):</label><input type="text" id="wan-ip" placeholder="192.0.2.10/24"></div>
+    <div class="form-row wan-static-only"><label>Gateway:</label><input type="text" id="wan-gw" placeholder="192.0.2.1"></div>
+    <div class="form-row"><label>DNS Servers (comma):</label><input type="text" id="wan-dns" placeholder="1.1.1.1,8.8.8.8"></div>
+    <div class="form-row"><label>MTU:</label><input type="number" id="wan-mtu" value="1500"></div>
+    <div class="form-row"><label>MAC Override:</label><input type="text" id="wan-mac" placeholder="00:11:22:33:44:55"></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px"><button id="wan-apply-btn" class="btn">Apply</button></div>
+  </div>
+</div>

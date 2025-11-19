@@ -1,0 +1,24 @@
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+    <h4><i class="fa-solid fa-user-shield"></i> RADIUS Servers</h4>
+    <button id="add-radius-btn" class="btn btn-primary">Добавить сервер</button>
+  </div>
+  <div class="small" style="margin-bottom:16px">Список RADIUS серверов</div>
+  <div style="overflow:auto">
+    <table id="radiusTable">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Address</th>
+          <th>Auth Port</th>
+          <th>Acct Port</th>
+          <th>Status</th>
+          <th class="actions">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="radius-table-body">
+        <tr><td colspan="6" class="small" style="text-align:center;padding:20px">Загрузка серверов...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>

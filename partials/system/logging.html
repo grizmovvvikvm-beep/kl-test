@@ -1,0 +1,53 @@
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+    <h4><i class="fa-solid fa-file-lines"></i> System Logs</h4>
+    <div>
+      <button id="clear-logs" class="btn">Clear</button>
+      <button id="refresh-logs" class="btn btn-primary">Refresh</button>
+    </div>
+  </div>
+  
+  <div class="card" style="margin-bottom:16px">
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+      <div class="form-row" style="margin:0">
+        <label>Log Source:</label>
+        <select id="log-source">
+          <option value="system">System Logs</option>
+          <option value="openvpn">OpenVPN</option>
+          <option value="firewall">Firewall</option>
+          <option value="network">Network</option>
+        </select>
+      </div>
+      <div class="form-row" style="margin:0">
+        <label>Log Level:</label>
+        <select id="log-level">
+          <option value="all">All Levels</option>
+          <option value="error">Errors</option>
+          <option value="warning">Warnings</option>
+          <option value="info">Info</option>
+          <option value="debug">Debug</option>
+        </select>
+      </div>
+      <div class="form-row" style="margin:0;flex:1">
+        <label>Search:</label>
+        <input type="text" id="search-logs" placeholder="Search logs...">
+      </div>
+    </div>
+  </div>
+
+  <div style="overflow:auto;max-height:600px">
+    <table id="logsTable">
+      <thead>
+        <tr>
+          <th style="width:160px">Timestamp</th>
+          <th style="width:80px">Level</th>
+          <th style="width:120px">Facility</th>
+          <th>Message</th>
+        </tr>
+      </thead>
+      <tbody id="logs-table-body">
+        <tr><td colspan="4" class="small" style="text-align:center;padding:20px">Loading logs...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>

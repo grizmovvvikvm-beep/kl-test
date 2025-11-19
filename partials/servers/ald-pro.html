@@ -1,0 +1,89 @@
+<!-- partials/servers/ald-pro.html -->
+<div class="section-header">
+    <h4>ALD Pro Servers</h4>
+    <button class="btn btn-primary" onclick="Servers.openALDProModal()">
+        <i class="fa-solid fa-plus"></i> Add ALD Pro Server
+    </button>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5>ALD Pro Server Configuration</h5>
+        <div class="card-actions">
+            <button class="btn btn-sm" onclick="Servers.loadALDProServers()" title="Refresh">
+                <i class="fa-solid fa-refresh"></i>
+            </button>
+            <button class="btn btn-sm btn-warning" onclick="Servers.syncAllALDPro()" title="Sync All Servers">
+                <i class="fa-solid fa-sync"></i> Sync All
+            </button>
+        </div>
+    </div>
+    
+    <div class="card-body">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Host</th>
+                    <th>Port</th>
+                    <th>API Key</th>
+                    <th>Sync Interval</th>
+                    <th>Last Sync</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="ald-pro-servers-list">
+                <tr>
+                    <td colspan="8" class="text-center">
+                        <div class="loading-spinner">
+                            <i class="fa-solid fa-spinner fa-spin"></i>
+                            <span>Loading ALD Pro servers...</span>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5>ALD Pro Sync Status</h5>
+    </div>
+    <div class="card-body">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-value" id="ald-total-users">0</div>
+                <div class="stat-label">Total Users</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="ald-total-groups">0</div>
+                <div class="stat-label">Total Groups</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="ald-last-sync-time">Never</div>
+                <div class="stat-label">Last Sync</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="ald-sync-status">Idle</div>
+                <div class="stat-label">Sync Status</div>
+            </div>
+        </div>
+        
+        <div class="form-row" style="margin-top: 15px;">
+            <label>Manual Sync:</label>
+            <div style="display: flex; gap: 10px;">
+                <button class="btn btn-sm btn-success" onclick="Servers.manualSyncALDPro('full')">
+                    <i class="fa-solid fa-download"></i> Full Sync
+                </button>
+                <button class="btn btn-sm btn-primary" onclick="Servers.manualSyncALDPro('incremental')">
+                    <i class="fa-solid fa-arrows-rotate"></i> Incremental Sync
+                </button>
+                <button class="btn btn-sm btn-warning" onclick="Servers.manualSyncALDPro('users')">
+                    <i class="fa-solid fa-users"></i> Sync Users Only
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

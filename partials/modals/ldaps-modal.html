@@ -1,0 +1,55 @@
+<!-- ldaps-modal.html -->
+<div class="overlay" id="ldapsModalOverlay">
+  <div class="modal" role="dialog" aria-modal="true" style="max-width:700px">
+    <h3 id="ldaps-modal-title">Add LDAPS Server</h3>
+    
+    <div class="form-section">
+      <h5>Connection Settings</h5>
+      <div class="form-row">
+        <label>Server Name:</label>
+        <input type="text" id="ldaps-name" placeholder="Corporate LDAPS">
+      </div>
+      <div class="form-row">
+        <label>Host/IP Address:</label>
+        <input type="text" id="ldaps-host" placeholder="ldaps.company.com">
+      </div>
+      <div class="form-row">
+        <label>Port:</label>
+        <input type="number" id="ldaps-port" value="636" min="1" max="65535">
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h5>Authentication</h5>
+      <div class="form-row">
+        <label>Bind DN:</label>
+        <input type="text" id="ldaps-bind-dn" placeholder="cn=admin,dc=company,dc=com">
+      </div>
+      <div class="form-row">
+        <label>Bind Password:</label>
+        <input type="password" id="ldaps-bind-password" placeholder="••••••••">
+      </div>
+      <div class="form-row">
+        <label>Base DN:</label>
+        <input type="text" id="ldaps-base-dn" placeholder="dc=company,dc=com">
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h5>User Mapping</h5>
+      <div class="form-row">
+        <label>User Search Filter:</label>
+        <input type="text" id="ldaps-user-filter" value="(objectClass=person)" placeholder="(objectClass=person)">
+      </div>
+      <div class="form-row">
+        <label>Username Attribute:</label>
+        <input type="text" id="ldaps-username-attr" value="uid" placeholder="uid">
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+      <button class="btn" id="ldaps-cancel-btn">Cancel</button>
+      <button class="btn btn-primary" id="ldaps-save-btn">Create Server</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,67 @@
+<!-- partials/servers/ldaps.html -->
+<div class="section-header">
+    <h4>LDAPS Servers</h4>
+    <button class="btn btn-primary" onclick="Servers.openLDAPSModal()">
+        <i class="fa-solid fa-plus"></i> Add LDAPS Server
+    </button>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5>LDAPS Server Configuration</h5>
+        <div class="card-actions">
+            <button class="btn btn-sm" onclick="Servers.loadLDAPSServers()" title="Refresh">
+                <i class="fa-solid fa-refresh"></i>
+            </button>
+            <button class="btn btn-sm btn-success" onclick="Servers.testAllLDAPS()" title="Test All Servers">
+                <i class="fa-solid fa-play"></i> Test All
+            </button>
+        </div>
+    </div>
+    
+    <div class="card-body">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Host</th>
+                    <th>Port</th>
+                    <th>Base DN</th>
+                    <th>SSL</th>
+                    <th>Status</th>
+                    <th>Response Time</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="ldaps-servers-list">
+                <tr>
+                    <td colspan="8" class="text-center">
+                        <div class="loading-spinner">
+                            <i class="fa-solid fa-spinner fa-spin"></i>
+                            <span>Loading LDAPS servers...</span>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5>LDAPS Connection Test</h5>
+    </div>
+    <div class="card-body">
+        <div class="form-row">
+            <label>Test Credentials:</label>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <input type="text" id="test-username" placeholder="Username" class="form-control" style="flex: 1;">
+                <input type="password" id="test-password" placeholder="Password" class="form-control" style="flex: 1;">
+                <button class="btn btn-sm btn-primary" onclick="Servers.testLDAPSCredentials()">
+                    <i class="fa-solid fa-key"></i> Test Auth
+                </button>
+            </div>
+        </div>
+        <div id="ldaps-test-result" style="margin-top: 10px;"></div>
+    </div>
+</div>

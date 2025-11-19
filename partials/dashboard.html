@@ -1,0 +1,26 @@
+<div class="cards" id="metrics">
+  <div class="card">
+    <h4>CPU</h4>
+    <div class="gauge" id="cpuGauge">-- %</div>
+    <div class="small">Загрузка процессора</div>
+  </div>
+  <div class="card">
+    <h4>Memory</h4>
+    <div class="progress" style="margin:10px 0">
+      <i id="memoryBar" style="width:0%"></i>
+    </div>
+    <div class="small" id="memoryText">-- / --</div>
+  </div>
+  <div class="card">
+    <h4>Active Connections</h4>
+    <div class="gauge" id="activeConnections">--</div>
+    <div class="small">Текущие VPN-соединения</div>
+  </div>
+</div>
+<div class="card" style="margin-bottom:20px">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+    <h4>Alerts</h4>
+    <button id="refresh-dashboard" class="btn btn-sm">Refresh</button>
+  </div>
+  <div id="alertsList" class="small">Нет предупреждений</div>
+</div>

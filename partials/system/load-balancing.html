@@ -1,0 +1,103 @@
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+    <h4><i class="fa-solid fa-scale-balanced"></i> Load Balancing</h4>
+    <button id="add-balancer-btn" class="btn btn-primary">Add Load Balancer</button>
+  </div>
+  <div class="small" style="margin-bottom:16px">UDP Connection Broker and Load Balancing Configuration</div>
+  
+  <!-- Balancer Statistics -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:12px;margin-bottom:16px">
+    <div class="chip">Active Balancers: <span id="active-balancers">0</span></div>
+    <div class="chip">Total Connections: <span id="total-connections">0</span></div>
+    <div class="chip">Healthy Backends: <span id="healthy-backends">0</span></div>
+    <div class="chip">Throughput: <span id="current-throughput">0</span> pps</div>
+  </div>
+
+  <!-- Load Balancers Table -->
+  <div style="overflow:auto">
+    <table id="balancersTable">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Protocol</th>
+          <th>Port</th>
+          <th>Backends</th>
+          <th>Algorithm</th>
+          <th>Status</th>
+          <th>Connections</th>
+          <th class="actions">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="balancers-table-body">
+        <tr><td colspan="9" class="small" style="text-align:center;padding:20px">Loading load balancers...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- UDP Broker Configuration -->
+  <div class="card" style="margin-top:16px">
+    <h5><i class="fa-solid fa-arrows-rotate"></i> UDP Connection Broker Settings</h5>
+    <div class="small" style="margin-bottom:12px">Configure UDP broker that directs traffic without processing it</div>
+    
+    <div class="form-section">
+      <h6>Global Broker Settings</h6>
+      <div class="form-row">
+        <label>Health Check Interval:</label>
+        <input type="number" id="health-check-interval" value="30" min="5" max="300">
+        <span class="small-muted">seconds</span>
+      </div>
+      <div class="form-row">
+        <label>Session Timeout:</label>
+        <input type="number" id="session-timeout" value="3600" min="60" max="86400">
+        <span class="small-muted">seconds</span>
+      </div>
+      <div class="form-row">
+        <label>Enable Connection Tracking:</label>
+        <input type="checkbox" id="enable-connection-tracking" checked>
+      </div>
+      <div class="form-row">
+        <label>Enable Detailed Logging:</label>
+        <input type="checkbox" id="enable-detailed-logging">
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px">
+      <button class="btn btn-primary" id="save-broker-settings">Save Settings</button>
+      <button class="btn" id="flush-sessions-btn">Flush Sessions</button>
+    </div>
+  </div>
+
+  <!-- Real-time Monitoring -->
+  <div class="card" style="margin-top:16px">
+    <h5><i class="fa-solid fa-chart-line"></i> Real-time Monitoring</h5>
+    <div class="small" style="margin-bottom:12px">Live connection tracking and performance metrics</div>
+    
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <!-- Active Connections -->
+      <div>
+        <h6>Active Connections</h6>
+        <div id="active-connections-list" style="max-height:200px;overflow-y:auto">
+          <div class="small" style="text-align:center;padding:20px">No active connections</div>
+        </div>
+      </div>
+      
+      <!-- Performance Metrics -->
+      <div>
+        <h6>Performance Metrics</h6>
+        <div style="display:grid;gap:8px">
+          <div class="chip">Connection Rate: <span id="connection-rate">0</span>/sec</div>
+          <div class="chip">Avg Response Time: <span id="avg-response-time">0</span>ms</div>
+          <div class="chip">Error Rate: <span id="error-rate">0</span>%</div>
+          <div class="chip">Cache Hit Ratio: <span id="cache-hit-ratio">0</span>%</div>
+        </div>
+      </div>
+    </div>
+    
+    <div style="margin-top:12px">
+      <button class="btn btn-sm" id="refresh-monitoring">Refresh</button>
+      <button class="btn btn-sm" id="start-monitoring">Start Monitoring</button>
+      <button class="btn btn-sm" id="stop-monitoring">Stop Monitoring</button>
+    </div>
+  </div>
+</div>
